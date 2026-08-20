@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="上海地铁票价调整方案试算工具">
+  <title>上海地铁票价查询</title>
+  <link rel="icon" href="public/favicon.svg">
+  <link rel="stylesheet" href="app/globals.css?v=20260820-2">
+</head>
+<body>
+  <header class="nav">
+    <a class="wordmark" href="#">上海地铁票价</a>
+    <span>听证方案试算</span>
+  </header>
+
+  <main class="shell">
+    <section class="query-card" aria-label="地铁票价查询">
+      <div class="card-title">
+        <h1>票价查询</h1>
+        <p>选择线路和车站</p>
+      </div>
+
+      <div class="journey">
+        <div class="endpoint">
+          <div class="endpoint-label"><i class="dot start"></i><span>起点</span></div>
+          <div class="fields">
+            <label class="select-field line-field"><span>线路</span><select id="from-line" aria-label="起点线路" disabled><option>加载中</option></select></label>
+            <label class="select-field station-field"><span>车站</span><select id="from" aria-label="起点车站" disabled><option>加载中</option></select></label>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-label"><i class="dot end"></i><span>终点</span></div>
+          <div class="fields">
+            <label class="select-field line-field"><span>线路</span><select id="to-line" aria-label="终点线路" disabled><option>加载中</option></select></label>
+            <label class="select-field station-field"><span>车站</span><select id="to" aria-label="终点车站" disabled><option>加载中</option></select></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="trip-meta">
+        <span id="route-summary">正在加载全网站点…</span>
+      </div>
+
+      <div class="prices" aria-live="polite">
+        <article>
+          <div><p>现行票价</p><small>当前计价规则</small></div>
+          <strong><span>¥</span><b id="current">0</b></strong>
+        </article>
+        <article class="proposal">
+          <div><p>方案一</p><small id="change1">—</small></div>
+          <strong><span>¥</span><b id="plan1">0</b></strong>
+        </article>
+        <article class="proposal">
+          <div><p>方案二</p><small id="change2">—</small></div>
+          <strong><span>¥</span><b id="plan2">0</b></strong>
+        </article>
+      </div>
+
+    </section>
+
+    <p class="disclaimer">站点与现行票价依据上海地铁官方服务更新（2026-08-20）。市域机场线执行独立票制；调价方案仍处听证阶段，试算结果以最终公布规则为准。</p>
+  </main>
+
+  <script src="app.js?v=20260820-2"></script>
+</body>
+</html>
