@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: shanghai-metro-fare
+    runtime: static
+    buildCommand: node scripts/build-static.mjs
+    staticPublishPath: ./render-static
+    autoDeploy: true
+    headers:
+      - path: /data/*
+        name: Cache-Control
+        value: public, max-age=3600
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
